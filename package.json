@@ -1,0 +1,64 @@
+{
+  "name": "ai-tutor-backend",
+  "version": "2.0.0",
+  "description": "AI Tutor App Backend - Production-ready Node.js API server with MongoDB Atlas, OpenAI, ElevenLabs, and Pinecone integration",
+  "main": "server-mongo.js",
+  "scripts": {
+    "start": "node server-mongo.js",
+    "dev": "nodemon server-mongo.js",
+    "dev:mysql": "nodemon server.js",
+    "test": "jest",
+    "test:mongo": "node tests/testMongoAPI.js",
+    "lint": "eslint .",
+    "build": "echo \"Build completed - ready for deployment\"",
+    "postinstall": "echo 'AI Tutor Backend dependencies installed successfully'",
+    "migrate": "node -e \"require('./src/utils/migrationUtility').migrateAll()\"",
+    "migrate:dry": "node -e \"require('./src/utils/migrationUtility').migrateAll({dryRun: true})\"",
+    "health": "curl http://localhost:3000/health || echo 'Server not running'"
+  },
+  "keywords": [
+    "ai",
+    "tutor",
+    "education",
+    "tts",
+    "openai",
+    "elevenlabs",
+    "mongodb",
+    "atlas",
+    "production"
+  ],
+  "author": "AI Tutor Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "@pinecone-database/pinecone": "^1.1.2",
+    "axios": "^1.6.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "firebase-admin": "^11.11.1",
+    "helmet": "^7.1.0",
+    "joi": "^17.11.0",
+    "langchain": "^0.0.208",
+    "mongoose": "^8.17.1",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.14.3",
+    "openai": "^4.20.1",
+    "pdf-parse": "^1.1.1",
+    "rate-limiter-flexible": "^2.4.2",
+    "sequelize": "^6.37.7",
+    "supabase": "^1.8.1",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.54.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "prettier": "^3.1.0"
+  }
+}
